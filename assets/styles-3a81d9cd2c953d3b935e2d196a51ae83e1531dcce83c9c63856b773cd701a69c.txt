@@ -984,17 +984,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .app-shell.is-settings .subject-scroll {display:none}
 .app-shell.is-settings > .workspace {grid-column:2;height:100dvh;min-height:0;background:var(--page-bg);overflow:auto}
 .settings-dashboard {
- max-width:1120px;
+ max-width:1240px;
  height:auto;
  flex:none;
  margin:0 auto;
- padding:0 0 20px;
+ padding:clamp(0px,calc(25dvh - 180px),195px) 0 20px;
  overflow:visible;
 }
 .settings-dashboard > header {margin:0 0 18px;padding:0}
+.settings-dashboard > header h1 {font-size:32px}
+.settings-dashboard .btn {font-size:15px;min-height:44px}
+.settings-dashboard .site-theme-label {font-size:14px}
+.settings-dashboard :is(.field,.field input,.workspace-backup p) {font-size:15px}
 .settings-section-nav {
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(166px,1fr));
+ grid-template-columns:repeat(auto-fit,minmax(174px,1fr));
  gap:10px;
  margin-bottom:18px;
 }
@@ -1002,9 +1006,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  display:grid;
  align-content:center;
  gap:4px;
- min-height:70px;
+ min-height:82px;
  min-width:0;
- padding:10px 14px;
+ padding:12px 16px;
  text-align:left;
  color:var(--ink);
  background:var(--surface);
@@ -1018,8 +1022,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  border-color:var(--accent-strong);
  box-shadow:inset 0 -3px var(--accent-strong);
 }
-.settings-section-nav strong {font-size:15px;line-height:1.35;word-break:keep-all}
-.settings-section-nav span {font-size:12px;color:var(--muted);line-height:1.4;word-break:keep-all}
+.settings-section-nav strong {font-size:17px;line-height:1.35;word-break:keep-all}
+.settings-section-nav span {font-size:14px;color:var(--muted);line-height:1.4;word-break:keep-all}
 .settings-section-nav button:focus-visible {outline:2px solid var(--accent-strong);outline-offset:3px}
 .settings-dashboard [data-settings-panel][hidden] {display:none}
 .settings-dashboard :is(.preferences-form,.type-manager,.program-update,.workspace-backup,.site-theme-settings) {
@@ -1028,8 +1032,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  margin:0;
  background:var(--surface);
 }
-.settings-dashboard :is(.preferences-form,.program-update,.workspace-backup,.site-theme-settings) h2 {font-size:18px}
-.settings-dashboard .settings-panel-intro {margin:6px 0 14px;color:var(--muted);font-size:13px;line-height:1.55}
+.settings-dashboard :is(.preferences-form,.program-update,.workspace-backup,.site-theme-settings) h2 {font-size:21px}
+.settings-dashboard .settings-panel-intro {margin:6px 0 14px;color:var(--muted);font-size:15px;line-height:1.55}
 .settings-name-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:660px}
 .settings-name-fields .field {margin-bottom:0}
 .settings-dashboard .preferences-save {
@@ -1046,17 +1050,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .settings-dashboard .preferences-save .settings-saved:empty {display:none}
 .settings-dashboard .preferences-columns {gap:14px}
 .settings-dashboard .card-visibility {margin-top:0;padding-top:0;border:0}
-.settings-visibility-list {max-height:clamp(100px,calc(100dvh - 610px),390px);overflow:auto;overscroll-behavior:contain}
+.settings-visibility-list {max-height:clamp(100px,calc(75dvh - 450px),390px);overflow:auto;overscroll-behavior:contain}
 .settings-dashboard .hidden-types {margin-top:16px;padding-top:14px}
 .settings-dashboard .type-manager {position:static}
 .settings-dashboard .type-manager-empty {padding:0}
 .settings-dashboard .type-manager-empty p {margin:6px 0 0}
-.settings-dashboard .type-order-scroll {max-height:clamp(160px,calc(100dvh - 360px),530px)}
+.settings-dashboard .type-order-scroll {max-height:clamp(160px,calc(75dvh - 205px),530px)}
 .settings-dashboard .site-theme-options {grid-template-columns:repeat(4,minmax(0,1fr))}
-.settings-update-options {display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,1.65fr);gap:12px;margin-top:10px}
+.settings-update-options {display:grid;grid-template-columns:minmax(0,2.4fr) minmax(180px,1fr);gap:12px;margin-top:10px}
 .settings-update-options > :is(.settings-app-install,.file-update) {min-width:0;margin:0;padding:14px;border:1px solid var(--line);border-radius:8px}
-.settings-update-options h3 {font-size:15px;margin:0 0 6px}
-.settings-app-install p {font-size:12px;color:var(--muted);margin:0 0 12px}
+.settings-dashboard .settings-update-options h3 {font-size:18px;margin:0 0 6px}
+.settings-app-install p {font-size:14px;color:var(--muted);margin:0 0 12px}
 .settings-app-install a {text-decoration:none}
 @media(max-width:800px){.settings-update-options {grid-template-columns:1fr}}
 @media(max-width:1000px){
@@ -1067,11 +1071,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .app-shell.is-settings > .workspace {height:auto;min-height:0;padding:16px;overflow:visible}
  .app-shell.is-settings .sidebar {gap:10px;padding-block:12px}
  .settings-dashboard {padding:0}
+ .settings-dashboard > header h1 {font-size:28px}
  .settings-dashboard > header {margin-bottom:10px}
  .settings-section-nav {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:12px}
  .settings-section-nav button {min-height:54px;padding:7px 10px}
- .settings-section-nav strong {font-size:14px}
- .settings-section-nav span {font-size:11px}
+ .settings-section-nav strong {font-size:15px}
+ .settings-section-nav span {font-size:12px}
  .settings-dashboard :is(.preferences-form,.type-manager,.program-update,.workspace-backup,.site-theme-settings) {padding:14px}
  .settings-name-fields {gap:10px}
  .settings-name-fields .field {font-size:13px}
@@ -1780,6 +1785,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(max-width:650px){.program-update{padding:14px}.program-update-heading{flex-wrap:wrap;gap:10px}.program-update-versions{grid-template-columns:1fr}.program-update-device label{flex-wrap:wrap}}
 .file-update{padding:14px 0 16px}.file-update h3{margin:0 0 7px;font-size:14px}.file-update p{margin:7px 0 12px;font-size:12px;line-height:1.7;color:var(--muted);overflow-wrap:anywhere}.file-update [data-file-update-status]{color:var(--text);margin-bottom:0}.file-update [data-file-update-status].is-error{color:#b34741}.developer-update{border-top:1px solid var(--line);padding-top:12px}.developer-update>summary{cursor:pointer;font-size:12px;color:var(--muted);margin-bottom:12px}.developer-update>.btn{margin-bottom:12px}
 
+.program-update [hidden] {display:none}
+.file-update-heading {margin-bottom:12px}
+.file-update-heading p[data-file-update-current] {margin:4px 0 0;font-size:13px}
+.file-update-steps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;counter-reset:update-step;padding:0;margin:0 0 14px}
+.file-update-steps li {counter-increment:update-step;position:relative;padding:8px 9px 8px 36px;border:1px solid var(--line);border-radius:8px;line-height:1.5;color:var(--muted)}
+.file-update-steps li::before {content:counter(update-step);display:grid;place-items:center;position:absolute;top:9px;left:8px;width:20px;height:20px;border-radius:50%;background:var(--accent-wash);color:var(--accent-strong);font-size:12px;font-weight:700}
+.file-update-steps li[aria-current="step"] {border-color:var(--accent-strong);background:var(--accent-wash);color:var(--ink)}
+.file-update-steps li[aria-current="step"]::before {background:var(--accent-strong);color:#fff}
+.file-update-steps strong {display:block;font-size:14px;color:var(--ink)}
+.file-update-steps span {display:block;margin-top:3px;font-size:13px;word-break:keep-all}
+.file-update [data-file-update-status],.file-update [data-file-update-path] {font-size:14px}
+.file-update [data-file-update-path] {padding:8px 12px;border-radius:8px;background:var(--accent-wash)}
+.file-update [data-file-update-path] code {display:block;overflow-wrap:anywhere;user-select:all}
+.file-update .program-update-actions {flex-direction:row;align-items:center}
+.settings-dashboard .program-update .btn {font-size:15px}
+.developer-update > summary,.program-update .program-update-status,.program-update .program-update-help {font-size:14px}
+.program-update :is(dt,dd,dd span,.program-update-device label,.program-update-actions .text-button,.program-update-heading p) {font-size:14px}
+@media(max-width:1000px){.file-update-steps{grid-template-columns:1fr}}
+
 .distribution-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
 .distribution-options .btn{display:flex;flex-direction:column;align-items:flex-start;gap:8px;white-space:normal;text-align:left;padding:20px}
 .distribution-options strong{font-size:16px}.distribution-options small{font-size:12px;font-weight:400;line-height:1.6;color:var(--muted)}
@@ -1801,3 +1825,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .preferences-page{padding:0;min-width:0}
  .preferences-page input{max-width:100%;box-sizing:border-box}
 }
+
+.web-update-notice {position:fixed;z-index:19;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));width:min(376px,calc(100vw - 32px));padding:16px;border:1px solid var(--accent-border);border-inline-start:4px solid var(--accent-strong);border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:0 8px 28px #291c2230}
+.web-update-notice[hidden] {display:none}
+.web-update-notice > strong {font-size:16px}
+.web-update-notice > p {margin:6px 0 12px;color:var(--muted);font-size:14px;line-height:1.55}
+.web-notice-actions {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.web-notice-actions .btn {min-height:44px}
+@media(max-width:650px){.web-update-notice{right:16px;bottom:calc(12px + env(safe-area-inset-bottom))}}
