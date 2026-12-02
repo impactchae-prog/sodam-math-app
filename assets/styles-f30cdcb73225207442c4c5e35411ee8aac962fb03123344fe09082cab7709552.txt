@@ -1058,9 +1058,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .settings-dashboard .type-order-scroll {max-height:clamp(160px,calc(75dvh - 205px),530px)}
 .settings-dashboard .site-theme-options {grid-template-columns:repeat(4,minmax(0,1fr))}
 .settings-update-options {display:grid;grid-template-columns:minmax(0,2.4fr) minmax(180px,1fr);gap:12px;margin-top:10px}
-.settings-update-options > :is(.settings-app-install,.file-update) {min-width:0;margin:0;padding:14px;border:1px solid var(--line);border-radius:8px}
+.settings-update-options > :is(.settings-app-install,.file-update-fallback) {min-width:0;margin:0;padding:14px;border:1px solid var(--line);border-radius:8px}
 .settings-dashboard .settings-update-options h3 {font-size:18px;margin:0 0 6px}
-.settings-app-install p {font-size:14px;color:var(--muted);margin:0 0 12px}
+.file-update-fallback > summary {cursor:pointer;color:var(--muted);font-size:14px}
 .settings-app-install a {text-decoration:none}
 @media(max-width:800px){.settings-update-options {grid-template-columns:1fr}}
 @media(max-width:1000px){
@@ -1825,3 +1825,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .preferences-page{padding:0;min-width:0}
  .preferences-page input{max-width:100%;box-sizing:border-box}
 }
+
+.web-update-notice {position:fixed;z-index:19;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));width:min(376px,calc(100vw - 32px));padding:16px;border:1px solid var(--accent-border);border-inline-start:4px solid var(--accent-strong);border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:0 8px 28px #291c2230}
+.web-update-notice[hidden] {display:none}
+.web-update-notice > strong {font-size:16px}
+.web-update-notice > p {margin:6px 0 12px;color:var(--muted);font-size:14px;line-height:1.55}
+.web-notice-actions {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.web-notice-actions .btn {min-height:44px}
+@media(max-width:650px){.web-update-notice{right:16px;bottom:calc(12px + env(safe-area-inset-bottom))}}
