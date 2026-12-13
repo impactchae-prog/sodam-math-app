@@ -39,6 +39,7 @@
 .card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .card-main{padding-left:11px;padding-right:23px}.card-title{font-size:12px}.empty-list{grid-column:1/-1}
 .presentation-settings{border-top:1px dashed var(--line);margin-top:14px;padding-top:13px;font-size:12px}
+.presentation-settings .drill-density{margin-bottom:12px}
 .presentation-settings strong{display:block;margin-bottom:8px}
 .presentation-settings p{font-size:11px;line-height:1.7;color:var(--muted);margin:5px 0 14px}
 .spacing-presets,.order-buttons{display:grid;gap:4px;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -617,6 +618,27 @@ dialog[open]::backdrop{animation:ui-backdrop-enter 170ms ease both}
 }
 .concept-paper .concept-copy>:last-child{margin-bottom:0}
 .concept-paper .concept-inline-scroll.has-line-breaks{display:inline;vertical-align:baseline}
+
+/* 교재형의 가장 오른쪽 열까지 리모컨에 가리지 않고 확인한다. */
+.workspace-body:has(.drill-density) .preview-stage{
+ container:drill-stage / inline-size;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto;
+}
+.workspace-body:has(.drill-density) .preview-remote.page-navigation{
+ grid-area:1/2;position:static;transform:none;align-self:center;box-shadow:none;margin-left:6px;
+}
+.workspace-body:has(.drill-density) .preview-stage #preview{grid-area:1/1;min-width:0}
+@container drill-stage (max-width:540px){
+ .workspace-body:has(.drill-density) .preview-remote.page-navigation{
+  grid-area:2/1/3/3;margin:6px 0 0;display:flex;flex-direction:row;justify-content:center;flex-wrap:wrap;gap:5px;width:100%;padding:6px;max-height:154px;
+ }
+ .preview-remote .preview-remote-head,.preview-remote .preview-remote-buttons{width:auto}
+ .preview-remote .page-button{flex-direction:row;min-height:32px;padding:2px 9px}
+ .preview-remote .preview-remote-tools{display:contents}
+ .preview-remote .preview-remote-tools>.btn{width:auto;padding:4px 9px}
+ .preview-remote .worksheet-theme-controls{order:2;display:flex;align-items:center;justify-content:center;gap:4px;width:100%;padding:3px}
+ .preview-remote .worksheet-theme-controls :is(.theme-picker,.palette-picker){width:auto;grid-template-columns:repeat(3,1fr);margin:0;border:0;padding:0 6px}
+ .preview-remote .palette-picker>span{display:none}
+}
 
 .app-shell[data-mode="teaching"]{grid-template-columns:188px minmax(0,1fr)}
 .app-shell[data-mode="teaching"]>.library{display:none}
