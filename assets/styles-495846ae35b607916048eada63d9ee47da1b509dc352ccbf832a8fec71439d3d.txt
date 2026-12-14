@@ -40,13 +40,6 @@
 .card-main{padding-left:11px;padding-right:23px}.card-title{font-size:12px}.empty-list{grid-column:1/-1}
 .presentation-settings{border-top:1px dashed var(--line);margin-top:14px;padding-top:13px;font-size:12px}
 .presentation-settings .drill-density{margin-bottom:12px}
-button.compact-short{width:100%;margin:6px 0 0;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;color:var(--ink);font-size:12px;font-weight:700;padding:8px 10px;background:transparent;border:0;border-radius:7px}
-.compact-short small{display:block;margin-top:3px;color:var(--muted);font-size:11px;font-weight:400;line-height:1.45}
-.compact-short i{display:block;flex:none;width:34px;height:20px;padding:3px;border-radius:12px;background:var(--muted);box-sizing:border-box}
-.compact-short i::after{content:"";display:block;background:white;width:14px;height:14px;border-radius:50%}
-.compact-short[aria-pressed=true] i{background:var(--accent-strong)}
-.compact-short[aria-pressed=true] i::after{transform:translateX(14px)}
-.compact-short:disabled{opacity:.55}
 .presentation-settings strong{display:block;margin-bottom:8px}
 .presentation-settings p{font-size:11px;line-height:1.7;color:var(--muted);margin:5px 0 14px}
 .spacing-presets,.order-buttons{display:grid;gap:4px;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -580,6 +573,7 @@ dialog[open]::backdrop{animation:ui-backdrop-enter 170ms ease both}
 .type-label [data-b-sample]:hover{background:var(--surface,#fffdf8)}
 .type-label [data-b-sample]:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
 .presentation-settings .spacing-presets{grid-template-columns:repeat(5,minmax(0,1fr))}
+.presentation-settings .drill-density .spacing-presets{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
 .spacing-presets button{min-width:0;padding-left:4px;padding-right:4px;transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease}
 @media(prefers-reduced-motion:reduce){.type-row,.type-label [data-b-sample],.spacing-presets button{transition:none}}
 .card-metrics{display:grid;gap:1px;margin-top:7px;min-height:34px;font-size:11px;line-height:1.5;color:var(--muted);font-weight:400}
@@ -1093,7 +1087,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .settings-dashboard :is(.field,.field input,.workspace-backup p) {font-size:15px}
 .settings-section-nav {
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(174px,1fr));
+ grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
  gap:10px;
  margin-bottom:18px;
 }
@@ -1120,6 +1114,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .settings-section-nav strong {font-size:17px;line-height:1.35;word-break:keep-all}
 .settings-section-nav span {font-size:14px;color:var(--muted);line-height:1.4;word-break:keep-all}
 .settings-section-nav button:focus-visible {outline:2px solid var(--accent-strong);outline-offset:3px}
+@media(min-width:761px) and (max-width:1220px){
+ .settings-section-nav {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 .settings-dashboard [data-settings-panel][hidden] {display:none}
 .settings-dashboard :is(.preferences-form,.type-manager,.program-update,.workspace-backup,.site-theme-settings) {
  padding:20px;
@@ -1129,6 +1126,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 }
 .settings-dashboard :is(.preferences-form,.program-update,.workspace-backup,.site-theme-settings) h2 {font-size:21px}
 .settings-dashboard .settings-panel-intro {margin:6px 0 14px;color:var(--muted);font-size:15px;line-height:1.55}
+.pdf-folder-row {display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:18px;background:var(--accent-wash);border-radius:9px}
+.pdf-folder-row svg {color:var(--accent-strong)}
+.pdf-folder-row div {display:grid;flex:1 1 190px;gap:4px;min-width:0}
+.pdf-folder-row small {color:var(--muted);font-size:14px}
+.pdf-folder-row strong {font-size:18px;overflow-wrap:anywhere}
+.settings-dashboard [data-pdf-message] {margin:14px 0 0}
+@media(max-width:650px){.pdf-folder-row{padding:12px;gap:10px}.pdf-folder-row .btn{flex:auto}}
 .settings-name-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:660px}
 .settings-name-fields .field {margin-bottom:0}
 .settings-dashboard .preferences-save {
